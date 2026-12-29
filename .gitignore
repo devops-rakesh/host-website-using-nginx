@@ -1,0 +1,57 @@
+# Node.js dependencies
+node_modules/
+
+# Production build files
+dist/
+build/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Private keys and credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.ppk
+id_rsa
+id_ed25519
+
+# Editor configuration
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.swp
+
+# Additional credential protection
+.ssh/
+.aws/
+.npmrc
+id_ed25519*
+id_rsa*
+credentials.json
+secrets.json
+
+# Raw recordings and unreviewed evidence
+recordings/
+screenshots/raw/
+*.cast
+*.mp4
+*.mkv
+*.webm
+
+# Infrastructure state files
+*.tfstate
+*.tfstate.*
