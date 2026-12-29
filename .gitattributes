@@ -1,0 +1,8 @@
+
+# Binary documentation and image files
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.zip binary

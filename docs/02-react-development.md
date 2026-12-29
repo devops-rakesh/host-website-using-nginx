@@ -1,44 +1,42 @@
 # Phase 2 - React Portfolio Development
 
-## Objective
+[Return to README](../README.md)
 
-Develop a responsive React portfolio website using Vite.
+## What and why
 
-## Implementation
-
-- Created React application using Vite.
-- Developed Home, About, Skills, Projects and Contact sections.
-- Implemented responsive CSS.
-- Generated production build.
-- Verified desktop homepage using SSH port forwarding.
-
-## Architecture
+React renders the portfolio UI. Vite provides a development server and creates optimized static production assets. The portfolio includes Home, About, Skills, Projects and Contact. Responsive CSS was implemented; mobile validation remains open.
 
 ```mermaid
 flowchart LR
-    A[React Source Code] --> B[Vite Build]
-    B --> C[dist Directory]
-    C --> D[Nginx Deployment]
+    A[React JSX and CSS] --> B[Vite build]
+    B --> C[dist/index.html and hashed assets]
+    C --> D[Nginx document root]
 ```
 
-## Test Results
+## Implementation
 
-| Test | Result |
-|---|---|
-| React application | Passed |
-| Lint errors | 0 |
-| Lint warnings | 0 |
-| Production build | Passed |
-| npm audit | 0 reported vulnerabilities |
-| Desktop homepage | Passed |
-| Mobile browser testing | Pending |
+Scaffolded the application with `npm create vite@latest . -- --template react` inside the existing frontend directory. Selected Oxlint. Replaced the starter interface with the portfolio.
 
-## Security
+```bash
+cd ~/internship-projects/host-website-using-nginx/frontend
+npm ci
+npm run lint
+npm run build
+tree dist
+npm audit
+```
 
-- Replaced old RSA SSH key with Ed25519 key.
-- Verified new key authentication.
-- Verified old key rejection.
+- React 19.3.1; Vite 8.4.6.
+- Initial build succeeded; audit reported zero known findings at the time.
+- Oxlint initially warned about calling `new Date()` during render. Replacing the dynamic year with a stable value removed the warning.
+- Preview tested over SSH forwarding with Vite bound to loopback; production hosting uses Nginx, not Vite.
 
-## Conclusion
+For a temporary preview, run `npm run preview -- --host 127.0.0.1 --port 4173` on EC2. From Windows PowerShell, use the verified replacement key to forward local port 4173:
 
-React application is ready for Nginx deployment.
+```powershell
+ssh -i "$HOME\.ssh\internship_ec2_ed25519" -N -L 4173:127.0.0.1:4173 ubuntu@SERVER_PUBLIC_IP
+```
+
+Visit http://127.0.0.1:4173 locally. Replace SERVER_PUBLIC_IP with the actual address. Do not open 4173 in the security group.
+
+![Portfolio homepage](../screenshots/website-domain.png)
